@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Resume Score Results</h1>
+            <div class="score-container">
+                <div class="circular-score" data-score="{{ score }}">
+                    <div class="score-text">{{ score }}%</div>
+                </div>
+            </div>
+            <div class="status-badge {{ status_class }}">{{ status }}</div>
+            <div class="skills-section">
+                <h2>Matched Skills</h2>
+                <div class="skills">
+                    {% for skill in matched %}
+                    <span class="skill-tag matched">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <h2>Missing Skills</h2>
+                <div class="skills">
+                    {% for skill in missing %}
+                    <span class="skill-tag missing">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            <a href="/upload" class="btn">Check Another Resume</a>
+            <a href="/" class="back-link">Back to Home</a>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
